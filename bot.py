@@ -7,6 +7,7 @@ CHANNEL_ID = '@devildomainlmn'
 
 bot = telebot.TeleBot(API_TOKEN)
 
+# Função para verificar se o usuário está no canal
 def verificar_inscricao(user_id):
     try:
         member = bot.get_chat_member(CHANNEL_ID, user_id)
@@ -17,6 +18,7 @@ def verificar_inscricao(user_id):
         print(f"Erro ao verificar canal: {e}")
         return False
 
+# Gatilho para o comando /start (quando clicam no link azul)
 @bot.message_handler(commands=['start'])
 def handle_start(message):
     userId = message.from_user.id
@@ -26,7 +28,7 @@ def handle_start(message):
         arquivo_id = texto_comando[1]
         
         if verificar_inscricao(userId):
-            bot.send_message(userId, "Obrigado por fazer parte do canal! Aqui está o seu arquivo:")
+            bot.send_message(userId, "Obrigado por fazer parte do canal! Aqui está o seu arquivo do Alight Motion:")
             enviar_arquivo(userId, arquivo_id)
         else:
             markup = InlineKeyboardMarkup()
@@ -37,8 +39,9 @@ def handle_start(message):
             
             bot.send_message(userId, "Para baixar o arquivo XML, você precisa entrar no nosso canal primeiro!", reply_markup=markup)
     else:
-        bot.send_message(userId, "Olá! Use um link válido para resgatar seu arquivo XML.")
+        bot.send_message(userId, "Olá! Use um link válido para resgatar seu arquivo XML do Alight Motion.")
 
+# Trata o clique no botão "Já entrei!"
 @bot.callback_query_handler(func=lambda call: call.data.startswith('check_'))
 def callback_verificar(call):
     userId = call.from_user.id
@@ -51,13 +54,11 @@ def callback_verificar(call):
     else:
         bot.answer_callback_query(call.id, "❌ Você ainda não entrou no canal. Por favor, entre e tente novamente.", show_alert=True)
 
+# Função para enviar o arquivo XML específico
 def enviar_arquivo(user_id, arquivo_id):
     try:
-        # Envia o arquivo configurado no seu servidor
-        with open("seu_arquivo.xml", "rb") as file:
+        # Abre e envia o arquivo com o nome exato que você informou
+        with open("DOC-20260606-WA0094.xml", "rb") as file:
             bot.send_document(user_id, file)
     except Exception as e:
-        bot.send_message(user_id, f"Erro ao enviar o arquivo (ID: {arquivo_id}). Verifique se o arquivo xml está no servidor.")
-
-print("Bot @Worse1bot rodando...")
-bot.infinity_polling()
+        bot.send_message(user_id, f"Erro ao enviar o arquivo.
